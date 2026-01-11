@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Karma</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rye&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Rye', 'serif'],
+            },
+            colors: {
+              primary: 'var(--color-primary)',
+            },
+            animation: {
+              'swing': 'swing 3s ease-in-out infinite',
+              'float': 'float 6s ease-in-out infinite',
+              'bounce-slow': 'bounce 3s infinite',
+              'drift': 'drift 20s linear infinite',
+              'drift-slow': 'drift 30s linear infinite',
+              'pulse-glow': 'pulse-glow 3s infinite',
+              'pop-check': 'pop-check 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+              'slide-in-up': 'slide-in-up 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards',
+              'fade-in': 'fade-in 0.5s ease-out forwards',
+              'text-slide-up': 'text-slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'shimmer': 'shimmer 8s linear infinite',
+            },
+            keyframes: {
+              shimmer: {
+                '0%': { backgroundPosition: '-200% 0' },
+                '100%': { backgroundPosition: '200% 0' }
+              },
+              'pop-check': {
+                '0%': { transform: 'scale(0.8)', opacity: '0' },
+                '50%': { transform: 'scale(1.2)' },
+                '100%': { transform: 'scale(1)', opacity: '1' }
+              },
+              'slide-in-up': {
+                '0%': { transform: 'translateY(20px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' }
+              },
+              'fade-in': {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' }
+              },
+              'text-slide-up': {
+                '0%': { transform: 'translateY(100%)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' }
+              },
+              'float': {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-20px)' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --color-primary: #18181b;
+        --color-secondary: #52525b;
+        --color-accent: #f4f4f5;
+        --glass-opacity: 0.8;
+      }
+      html, body {
+        height: 100%;
+        overflow-x: hidden;
+        width: 100%;
+        position: relative;
+        cursor: auto;
+      }
+      body {
+        background-color: #f8fafc;
+        color: #1e293b;
+        -webkit-font-smoothing: antialiased;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      /* Blurry White Mouse Spotlight - Enhanced for Dark Screens */
+      .mouse-spotlight {
+        position: fixed;
+        width: 1200px;
+        height: 1200px;
+        background: radial-gradient(
+          circle at center, 
+          rgba(255, 255, 255, 0.8) 0%, 
+          rgba(255, 255, 255, 0.1) 40%, 
+          transparent 70%
+        );
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999; 
+        filter: blur(140px);
+        transform: translate(-50%, -50%);
+        transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+        mix-blend-mode: overlay; 
+        opacity: 0.9;
+      }
+
+      /* Inner Lens Refraction */
+      .mouse-lens {
+        position: fixed;
+        width: 120px;
+        height: 120px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.4) 0%,
+          rgba(255, 255, 255, 0) 60%
+        );
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10000;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: soft-light;
+        filter: blur(20px);
+      }
+
+      /* Liquid Crystal Effect */
+      .liquid-crystal {
+        position: relative;
+        overflow: hidden;
+      }
+      .liquid-crystal::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          120deg,
+          transparent 30%,
+          rgba(255, 255, 255, 0.05) 40%,
+          rgba(255, 255, 255, 0.15) 50%,
+          rgba(255, 255, 255, 0.05) 60%,
+          transparent 70%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 15s infinite linear;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .sub-pixel-mesh {
+        position: fixed;
+        inset: 0;
+        background-image: 
+          radial-gradient(circle, rgba(0,0,0,0.03) 0.5px, transparent 0.5px);
+        background-size: 4px 4px;
+        pointer-events: none;
+        z-index: 9998; 
+        opacity: 0.3;
+      }
+
+      .glass-panel {
+        background: rgba(255, 255, 255, var(--glass-opacity));
+        backdrop-filter: blur(30px) saturate(160%);
+        -webkit-backdrop-filter: blur(30px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 
+          0 10px 40px -10px rgba(0, 0, 0, 0.05),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+        transition: transform 0.4s cubic-bezier(0.2, 1, 0.2, 1);
+      }
+
+      .text-gradient {
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-image: linear-gradient(135deg, var(--color-primary) 0%, #64748b 100%);
+      }
+
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(0,0,0,0.1);
+        border-radius: 10px;
+        background-clip: content-box;
+      }
+
+      @media (max-width: 768px) {
+        .mouse-spotlight, .mouse-lens { display: none; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.1",
+    "uuid": "https://aistudiocdn.com/uuid@^13.0.0",
+    "three": "https://aistudiocdn.com/three@^0.170.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
